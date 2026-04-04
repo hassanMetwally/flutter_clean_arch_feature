@@ -8,13 +8,18 @@ import '../../../../../../core/di/di.dart';
 import '../../../../../../material/app_fail_widget.dart';
 import '../../../../../../material/media/svg_icon.dart';
 import '../../../../../../material/spin_kit_loading_widget.dart';
-import '../../../../../material/app_empty_page.dart';
+import '../../../../../../material/app_empty_widget.dart';
+import '../../../../material/buttons/app_button.dart';
 import '../../../../material/media/app_image.dart';
+import '../../../../material/overlay/show_modal_bottom_sheet.dart';
+import '../../../../material/toast/app_toast.dart';
 import '../../domain/entities/{{entity_name.snakeCase()}}_entity.dart';
+import '../../domain/usecases/get_{{feature_name.snakeCase()}}_usecase.dart';
 import '{{feature_name.snakeCase()}}_cubit.dart';
 import 'utils/{{feature_name.snakeCase()}}_subscription.dart';
 
 part 'widgets/{{entity_name.snakeCase()}}_card.dart';
+part 'widgets/{{feature_name.snakeCase()}}_filter_bottomsheet.dart';
 
 class {{feature_name.pascalCase()}}Page extends StatelessWidget {
   const {{feature_name.pascalCase()}}Page({super.key});
@@ -122,22 +127,38 @@ class _{{feature_name.pascalCase()}}BodyState extends State<_{{feature_name.pasc
                   return context.read<{{feature_name.pascalCase()}}Cubit>().get{{feature_name.pascalCase()}}();
                 },
                child: data.isNotEmpty
-                    ? ListView.separated(
-                        controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        itemBuilder: (context, index) => _{{entity_name.pascalCase()}}Card(entity: data[index]),
-                        itemCount: data.length,
-                        padding: EdgeInsets.zero,
-                        separatorBuilder: (context, index) => const SizedBox(height: 8),
-                      )
-                    : const AppEmptyPage(),
+                    ? Column(
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(child: Text("appLocalizer.", style: TextStyles.medium16)),
+                              const SizedBox(width: 12),
+                              GestureDetector(
+                                onTap: () => _{{feature_name.pascalCase()}}FilterBottomSheet.show(
+                                  context: context,
+                                  {{feature_name.camelCase()}}Cubit: context.read<{{feature_name.pascalCase()}}Cubit>(),
+                                ),
+                                child: AppSvgIcon(path: "AppIcons.documentFilter"),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Expanded(
+                            child:ListView.separated(
+                              controller: _scrollController,
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              itemBuilder: (context, index) => _{{entity_name.pascalCase()}}Card(entity: data[index]),
+                              itemCount: data.length,
+                              padding: EdgeInsets.zero,
+                              separatorBuilder: (context, index) => const SizedBox(height: 8),
+                            ),
+                          ),
+                        ]
+                    )
+                    : const AppEmptyWidget(),
               );
             }
-            return Column(
-              children: [
-                Expanded(child: child),
-              ],
-            );
+            return Column(children: [Expanded(child: child)]);
           },
         ),
       ),

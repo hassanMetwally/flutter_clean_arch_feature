@@ -93,7 +93,7 @@ class _Show{{entity_name.pascalCase()}}DetailsBodyState extends State<_Show{{ent
                     children: [
                       Expanded(
                         child: AppButton(
-                          text: appLocalizer.edit,
+                          text: "appLocalizer.edit",
                           onPressed: () {
                             AppRouter.pushNamed(
                               '',
@@ -105,7 +105,7 @@ class _Show{{entity_name.pascalCase()}}DetailsBodyState extends State<_Show{{ent
                       const SizedBox(width: 10),
                       Expanded(
                         child: AppButton(
-                          text: appLocalizer.delete,
+                          text: "appLocalizer.delete",
                           buttonColor: AppColors.primary50,
                           textStyle: TextStyles.medium16.copyWith(color: AppColors.primary),
                           onPressed: () {

@@ -17,12 +17,12 @@ class Toggle{{entity_name.pascalCase()}}StatusUseCase extends IUseCase<String, T
 
 class Toggle{{entity_name.pascalCase()}}StatusParams {
   final int id;
-  final Toggle{{entity_name.pascalCase()}}StatusEnum status;
+  final {{entity_name.pascalCase()}}StatusToggleActionEnum toggleAction;
 
   Toggle{{entity_name.pascalCase()}}StatusParams({
     required this.id,
-    required this.status,
+    required this.toggleAction,
   });
 }
 
-enum Toggle{{entity_name.pascalCase()}}StatusEnum { pay, cancel, makeAsSold, favorite }
+enum {{entity_name.pascalCase()}}StatusToggleActionEnum { pay, cancel, makeAsSold, favorite }

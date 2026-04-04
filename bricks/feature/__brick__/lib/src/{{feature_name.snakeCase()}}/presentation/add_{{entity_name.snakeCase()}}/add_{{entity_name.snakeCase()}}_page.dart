@@ -69,11 +69,11 @@ class _Add{{entity_name.pascalCase()}}BodyState extends State<_Add{{entity_name.
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(appLocalizer.enterFollowingData, style: TextStyles.regular14),
+                          Text("appLocalizer.enterFollowingData", style: TextStyles.regular14),
                           const SizedBox(height: 16),
                           AppTextFormField(
                             controller: paramsState.name,
-                            label: appLocalizer.name,
+                            label: "appLocalizer.name",
                             // hint: appLocalizer.enterName,
                           ),
                           const SizedBox(height: 30),

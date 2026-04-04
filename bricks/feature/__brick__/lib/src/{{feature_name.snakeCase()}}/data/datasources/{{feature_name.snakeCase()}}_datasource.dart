@@ -79,17 +79,17 @@ class {{feature_name.pascalCase()}}DatasourceImpl extends {{feature_name.pascalC
   @override
   Future<String> toggle{{entity_name.pascalCase()}}Status(Toggle{{entity_name.pascalCase()}}StatusParams params) async {
     try {
-      switch (params.status) {
-        case Toggle{{entity_name.pascalCase()}}StatusEnum.makeAsSold:
+      switch (params.toggleAction) {
+        case {{entity_name.pascalCase()}}StatusToggleActionEnum.makeAsSold:
           final response = await _dioHelper.post(url: "ApiConstants.appRoleApi('/ads/mark-as-sold/${params.id}')");
           return response['message'];
-        case Toggle{{entity_name.pascalCase()}}StatusEnum.pay:
+        case {{entity_name.pascalCase()}}StatusToggleActionEnum.pay:
           final response = await _dioHelper.post(url: "ApiConstants.appRoleApi('/ads/pay/${params.id}', body: params.toMap)");
           return response['message'];
-        case Toggle{{entity_name.pascalCase()}}StatusEnum.cancel:
+        case {{entity_name.pascalCase()}}StatusToggleActionEnum.cancel:
           final response = await _dioHelper.post(url: "ApiConstants.appRoleApi('/ads/expire/${params.id}')");
           return response['message'];
-        case Toggle{{entity_name.pascalCase()}}StatusEnum.favorite:
+        case {{entity_name.pascalCase()}}StatusToggleActionEnum.favorite:
           final response = await _dioHelper.post(url: "ApiConstants.appRoleApi('/ads/${params.id}/favorite')");
           return response['message'];
       }

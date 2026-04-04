@@ -31,15 +31,17 @@ class {{feature_name.pascalCase()}}Cubit extends Cubit<{{feature_name.pascalCase
       (data) => emit(state.copyWith(get{{feature_name.pascalCase()}}State: Async.success([...state.get{{feature_name.pascalCase()}}State.data ?? [], ...data.items]))),
     );
   }
+  void updateParams(Get{{feature_name.pascalCase()}}Params params) {
+    emit(state.copyWith(params: params));
+  }
+
+  void resetParams() => emit(state.copyWith(params: Get{{feature_name.pascalCase()}}Params.initial()));
 
   void search() {
     emit(state.copyWith(params: state.params));
     get{{feature_name.pascalCase()}}();
   }
 
-  void updateParams(Get{{feature_name.pascalCase()}}Params params) {
-    emit(state.copyWith(params: params));
-  }
 
   @override
   void emit({{feature_name.pascalCase()}}State state) {

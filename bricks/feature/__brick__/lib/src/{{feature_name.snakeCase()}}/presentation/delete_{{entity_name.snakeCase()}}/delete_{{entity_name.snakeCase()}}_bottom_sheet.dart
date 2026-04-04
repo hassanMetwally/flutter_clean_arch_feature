@@ -46,11 +46,9 @@ class Delete{{entity_name.pascalCase()}}BottomSheet extends StatelessWidget {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            const AppSvgIcon(path: "AppIllustrations.profileDeleteIllustration"),
-            const SizedBox(height: 16),
-            Text("appLocalizer.confirmDelete{{entity_name.pascalCase()}}", style: TextStyles.bold18.copyWith(color: AppColors.black)),
+            AppSvgIcon(path: ""),
             const SizedBox(height: 8),
-            Text("appLocalizer.areYouSureYouWantToDelete{{entity_name.pascalCase()}}", style: TextStyles.regular14.copyWith(color: AppColors.primary)),
+            Text("appLocalizer.areYouSureYouWantToDelete{{entity_name.pascalCase()}}", style: TextStyles.regular14),
             const SizedBox(height: 24),
             Row(
               children: [
@@ -74,7 +72,6 @@ class Delete{{entity_name.pascalCase()}}BottomSheet extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
           ],
         );
       },
